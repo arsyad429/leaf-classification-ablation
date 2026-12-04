@@ -2,7 +2,7 @@
 
 **Demo klasifikasi daun dan benchmark pengolahan citra digital Universitas Brawijaya.**
 
-[Buka demo web (akses pemilik)](https://kenali-daun-ub.slatespoon512.chatgpt.site) · [Jalankan demo lokal](#demo-web) · [Hasil eksperimen](#hasil-eksperimen)
+[Unduh demo dari GitHub](https://github.com/arsyad429/leaf-classification-ablation/archive/refs/heads/main.zip) · [Jalankan demo lokal](#demo-web) · [Hasil eksperimen](#hasil-eksperimen)
 
 <a href="#demo-web"><img src="docs/media/demo-screenshot.webp" alt="Demo klasifikasi daun menampilkan foto daun nangka dan hasil prediksi SVM untuk enam kelas tanaman" width="1240"></a>
 
@@ -27,11 +27,28 @@ Pilih foto contoh atau unggah foto daun JPG, PNG, atau WebP. Demo menampilkan ke
 
 Demo menggunakan bobot SVM `E-S-K–F1` dengan augmentasi OFF. Foto uji memakai fitur warna HSV dan Sobel. Pada pemeriksaan di Chrome, seluruh **150 prediksi** cocok dengan hasil eksperimen Python yang tersimpan. Pada foto baru, hasil dapat dipengaruhi cara peramban mendekode dan mengubah ukuran citra.
 
-```bash
-python3 -m http.server 8000 --bind 127.0.0.1 --directory web/dist
-```
+### Menjalankan di komputer sendiri
 
-Buka `http://127.0.0.1:8000`. Aset dan bobot model sudah tersedia di repositori. Bobot dapat dibuat ulang dengan `python web/export_model.py --primary /path/ke/Dataset` menggunakan dependensi ML proyek. [Kode demo dan bobot model](web/) · [Sumber foto contoh](web/dist/credits.html)
+Siapkan Python 3. Aset dan bobot model sudah disertakan, sehingga instalasi paket tambahan dan API key tidak diperlukan.
+
+1. Unduh dan ekstrak [ZIP repositori](https://github.com/arsyad429/leaf-classification-ablation/archive/refs/heads/main.zip). Jika memakai Git, jalankan `git clone https://github.com/arsyad429/leaf-classification-ablation.git`.
+2. Buka Terminal atau PowerShell di folder repositori yang berisi `web`. Jalankan perintah untuk sistem operasi Anda.
+
+   **macOS atau Linux**
+
+   ```bash
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory web/dist
+   ```
+
+   **Windows**
+
+   ```powershell
+   py -3 -m http.server 8000 --bind 127.0.0.1 --directory web/dist
+   ```
+
+3. Buka [http://127.0.0.1:8000](http://127.0.0.1:8000) di peramban. Tekan `Ctrl+C` di terminal untuk menghentikan server.
+
+Bobot dapat dibuat ulang dengan `python web/export_model.py --primary /path/ke/Dataset` menggunakan dependensi ML proyek. [Kode demo dan bobot model](web/) · [Sumber foto contoh](web/dist/credits.html)
 
 ## Tujuan eksperimen ML klasik
 
