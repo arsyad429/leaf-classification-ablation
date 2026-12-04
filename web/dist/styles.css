@@ -2,7 +2,6 @@
 @font-face{font-family:Instrument Serif;src:url("assets/instrument-serif.woff2") format("woff2");font-weight:400;font-display:swap}
 :root{color-scheme:light;--paper:#f4f4eb;--white:#fbfbf5;--ink:#192f22;--muted:#3f5543;--line:#d9ded1;--forest:#223c2a;--lime:#dceaa0;--display:"Instrument Serif",Georgia,serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 "DM Sans",system-ui,sans-serif}
 [hidden]{display:none!important}
 button{font:inherit}
