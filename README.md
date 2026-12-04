@@ -7,6 +7,7 @@ Proyek ini membandingkan SVM, Random Forest, ResNet-50, ViT-B/16, dan Swin-T unt
 | Evaluasi | Konfigurasi terbaik yang tercatat | Benar | Macro-F1 |
 |---|---|---:|---:|
 | ML klasik, OOF primer | `N–F4–SVM` dengan augmentasi, seri dengan `F7` dan `F8` | 58/60 | 0,9444 |
+| ML klasik, eksternal | `E-S-K–F1–SVM`, augmentasi OFF | 53/150 | 0,3356 |
 | Deep learning, OOF primer | Swin-T pretrained, `N`, augmentasi OFF | 60/60 | 1,0000 |
 | Deep learning, eksternal | Swin-T pretrained, `S-O`, augmentasi OFF | 118/150 | 0,7789 |
 
@@ -135,6 +136,38 @@ Permutation importance mengukur penurunan macro-F1 ketika fitur atau blok fitur 
 
 Lihat [ringkasan importance per blok](ablasi%20ML%20awal/hasil_ml_full_aug/feature_importance_best_non_f4/block_importance_summary.csv). Importance bersifat deskriptif, bukan kausal; fitur berkorelasi dapat saling menggantikan. Indeks word BoVW tidak dibandingkan langsung antarfold karena kamusnya berbeda.
 
+## Evaluasi eksternal ML klasik
+
+Evaluasi mencakup seluruh 216 konfigurasi dari enam kondisi citra, sembilan paket fitur, dua model, serta augmentasi OFF dan ON. Setiap model dilatih ulang pada 60 foto primer. Kondisi PCD dan augmentasi hanya berlaku pada data latih. Seluruh model diuji pada 150 foto iNaturalist yang sama dengan evaluasi DL. Ekstraksi fitur uji memakai RGB tanpa enhancement atau segmentasi, dengan resize Lanczos hingga sisi terpanjang 640 piksel. Kamus BoVW dipelajari dari foto primer asli pada kondisi latih terkait. Imputer, scaler SVM, dan model juga di-fit hanya pada data primer.
+
+Untuk refit penuh, profil fitur dipilih berdasarkan profil yang paling sering terpilih di lima outer fold primer untuk tiap status augmentasi. Keduanya memilih profil 2. Parameter model dipilih dari rata-rata lima skor inner-CV tersimpan, dengan profil yang dipilih pada masing-masing outer fold. Jika seri, urutan kandidat asli menjadi pemecah seri. Seluruh recipe dikunci sebelum membaca foto eksternal. Macro-F1 eksternal dihitung dari 150 prediksi untuk setiap konfigurasi.
+
+| Model | Augmentasi | Konfigurasi terbaik menurut macro-F1 | Benar | Macro-F1 |
+|---|---|---|---:|---:|
+| SVM | OFF | `E-S-K–F1` | 53/150 | 0,3356 |
+| SVM | ON | `N–F1` | 53/150 | 0,3130 |
+| Random Forest | OFF | `N–F7` | 52/150 | 0,3159 |
+| Random Forest | ON | `N–F3` | 52/150 | 0,3166 |
+
+- **Kondisi citra.** Untuk SVM dengan warna + Sobel (`F1`) dan augmentasi OFF, `E-S-K` menaikkan macro-F1 dari 0,3135 (`N`) menjadi 0,3356. Pada seluruh 36 pasangan yang setara menurut paket fitur, model, dan augmentasi, `E-S-K` unggul atas `N` pada 5 pasangan, dengan rata-rata Δ macro-F1 −0,0551. Otsu tanpa CLAHE (`S-O`) unggul pada 0 dari 36 pasangan, dengan rata-rata Δ −0,0915.
+- **Fitur.** Penambahan Sobel ke fitur warna (`F1 − F0`) meningkatkan macro-F1 pada 21 dari 24 pasangan, dengan rata-rata Δ +0,0456. Penambahan Canny ke fitur warna (`F2 − F0`) juga meningkatkan 21 dari 24 pasangan, dengan rata-rata Δ +0,0282.
+- **Augmentasi.** Augmentasi meningkatkan macro-F1 pada 42 dari 108 pasangan, dengan rata-rata Δ −0,0112. Kedua skenario memakai profil akhir yang sama dan parameter yang dipilih dari tuning primer masing-masing.
+- **Perbandingan dengan hasil lama.** Tiga konfigurasi SVM dengan augmentasi yang seri di OOF primer, `N–F4`, `N–F7`, dan `N–F8`, memperoleh macro-F1 eksternal 0,2521, 0,2327, dan 0,2329. Pada 150 foto yang sama, skor tertinggi DL yang tercatat adalah 0,7789 untuk Swin-T pretrained dengan `S-O` dan augmentasi OFF. Peringkat eksternal merangkum performa pada set iNaturalist ini.
+
+- [Ringkasan 216 konfigurasi](ablasi%20ML%20awal/hasil_ml_external/summary.csv)
+- [Prediksi per foto](ablasi%20ML%20awal/hasil_ml_external/predictions.csv) dan [metrik per kelas](ablasi%20ML%20awal/hasil_ml_external/per_class.csv)
+- [Selisih berpasangan untuk PCD, paket fitur, dan augmentasi](ablasi%20ML%20awal/hasil_ml_external/paired_deltas.csv)
+- [Recipe, hash input, dan environment eksekusi](ablasi%20ML%20awal/hasil_ml_external/run_config.json)
+
+Jalankan dari root repositori dengan dependensi Python ML di bawah. Sediakan kedua folder foto dengan struktur label dari manifest. Opsi `--output` menunjuk ke direktori hasil baru untuk menjalankan ulang tanpa menimpa hasil tersimpan.
+
+```bash
+python -B "ablasi ML awal/run_external.py" \
+  --primary /path/ke/Dataset \
+  --secondary /path/ke/Dataset_Sekunder \
+  --output /path/ke/hasil_ml_external_baru
+```
+
 ## Deep learning
 
 Benchmark memakai ResNet-50, ViT-B/16, dan Swin-T dengan bobot awal ImageNet-1K atau acak. Setiap model diuji dengan augmentasi ON dan OFF. Run awal meliputi `N`, `E`, dan `S-K` (**36 konfigurasi**). Ekstensi Otsu menambah `S-O` dan `E-S-O` (**24 konfigurasi**). Totalnya **60 konfigurasi per protokol evaluasi**.
@@ -251,6 +284,8 @@ Dataset/
 ```
 
 `metadata.csv` wajib memiliki kolom `image` dan `label`. Setiap citra dibaca dari `Dataset/<label>/<image>`. Jika memakai `plant_id`, kolom harus lengkap dan jumlah grup harus mencukupi untuk seluruh fold. Jika kolom `status_QC_label` tersedia, semua nilainya harus `approved`.
+
+Untuk foto primer benchmark, kedua notebook memakai orientasi dari audit piksel asli. Rotasi yang tercatat diterapkan hanya jika hash piksel hasil rotasi cocok dengan [inventaris primer](deeplearning/splits/images.csv).
 
 Siapkan environment Python dan dependensi:
 

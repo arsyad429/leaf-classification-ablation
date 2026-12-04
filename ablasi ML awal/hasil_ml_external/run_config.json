@@ -1,0 +1,2623 @@
+{
+  "seed": 42,
+  "train_photos": 60,
+  "evaluation_photos": 150,
+  "pcd_scope": "train_only",
+  "test_transform": "EXIF-aware RGB decode, Lanczos resize capped at 640 px, unmasked ML features",
+  "profile_rule": "Most frequent selected profile across five primary outer folds within each augmentation setting; ties use the earlier profile",
+  "hyperparameter_rule": "Mean of five published inner-CV averages with fold-local profiles; ties use the earlier grid candidate",
+  "secondary_manifest_sha256": "a69717dc424e27163059369e821c5a0db1e838bc7edd7136731212e468be6be5",
+  "primary_inventory_sha256": "734ec0c2b6a4125a61a1ffe2c9a54db50bdf3bb9ac167a86bf03c62669842284",
+  "primary_tuning_sha256": {
+    "ablasi ML awal/hasil_ml_full/selected_profiles.json": "c4afce3b091919b0fd4f70851988154a95ae34edc3809e2fc775bd9b3f37e93c",
+    "ablasi ML awal/hasil_ml_full/inner_tuning.csv": "6cbfb96499c878541ca0dad83bc8183645c310c94c675150ef6950f542fd42ee",
+    "ablasi ML awal/hasil_ml_full_aug/selected_profiles.json": "f3d004eff68659033e2aa1a9f2a16122b8dbd40a8df39df28728228d5e334c68",
+    "ablasi ML awal/hasil_ml_full_aug/inner_tuning.csv": "8175df96fa10d119712d879f4ef314f5d75d0c5875c2aa833dac71ec286875c9"
+  },
+  "runner_sha256": "c3ae0dd01072eb2984910504e17e516c50015d178885e7b27994d208cf7ac7d4",
+  "features_sha256": "059d735767c87c13084bc39b9764832607be50b465b5555675afceb4852068cf",
+  "environment": {
+    "python": "3.13.15",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "Pillow": "13.0.0",
+    "opencv-python": "5.0.0.93",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1"
+  },
+  "recipes": [
+    {
+      "input": "N",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7912522045855379
+    },
+    {
+      "input": "N",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7025196408529741
+    },
+    {
+      "input": "N",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7817316017316018
+    },
+    {
+      "input": "N",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7714405964405964
+    },
+    {
+      "input": "N",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7663700497033831
+    },
+    {
+      "input": "N",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7519929453262786
+    },
+    {
+      "input": "N",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.69180455347122
+    },
+    {
+      "input": "N",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.5608531591864925
+    },
+    {
+      "input": "N",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8307495590828925
+    },
+    {
+      "input": "N",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8001675485008819
+    },
+    {
+      "input": "N",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7990388007054674
+    },
+    {
+      "input": "N",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.6833862433862434
+    },
+    {
+      "input": "N",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7564814814814815
+    },
+    {
+      "input": "N",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.6682219015552349
+    },
+    {
+      "input": "N",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8411640211640211
+    },
+    {
+      "input": "N",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7933686067019401
+    },
+    {
+      "input": "N",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8476807760141092
+    },
+    {
+      "input": "N",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8044123777457111
+    },
+    {
+      "input": "E",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7440331890331889
+    },
+    {
+      "input": "E",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7326783710117042
+    },
+    {
+      "input": "E",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7906172839506173
+    },
+    {
+      "input": "E",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8484159050825717
+    },
+    {
+      "input": "E",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7869400352733688
+    },
+    {
+      "input": "E",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8387774571107904
+    },
+    {
+      "input": "E",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.5856028539361873
+    },
+    {
+      "input": "E",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.5304970338303672
+    },
+    {
+      "input": "E",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8081946448613115
+    },
+    {
+      "input": "E",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7745446528779862
+    },
+    {
+      "input": "E",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7301851851851852
+    },
+    {
+      "input": "E",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.667557319223986
+    },
+    {
+      "input": "E",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7206613756613757
+    },
+    {
+      "input": "E",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6497298380631714
+    },
+    {
+      "input": "E",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8161375661375662
+    },
+    {
+      "input": "E",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8331305114638449
+    },
+    {
+      "input": "E",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8152557319223985
+    },
+    {
+      "input": "E",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.8623280423280424
+    },
+    {
+      "input": "S-O",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.7237742504409171
+    },
+    {
+      "input": "S-O",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6463259579926247
+    },
+    {
+      "input": "S-O",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6919753086419753
+    },
+    {
+      "input": "S-O",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7070843354176688
+    },
+    {
+      "input": "S-O",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.645664582331249
+    },
+    {
+      "input": "S-O",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7067436267436268
+    },
+    {
+      "input": "S-O",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.5422422639089306
+    },
+    {
+      "input": "S-O",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.4087862137862137
+    },
+    {
+      "input": "S-O",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6911645144978478
+    },
+    {
+      "input": "S-O",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6920282186948853
+    },
+    {
+      "input": "S-O",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.5881569664902998
+    },
+    {
+      "input": "S-O",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.47651915985249316
+    },
+    {
+      "input": "S-O",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.5921075837742504
+    },
+    {
+      "input": "S-O",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.48607904441237776
+    },
+    {
+      "input": "S-O",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6816778900112233
+    },
+    {
+      "input": "S-O",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7273985890652557
+    },
+    {
+      "input": "S-O",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7028480161813495
+    },
+    {
+      "input": "S-O",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7453880070546737
+    },
+    {
+      "input": "S-K",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.6371340388007055
+    },
+    {
+      "input": "S-K",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.657989417989418
+    },
+    {
+      "input": "S-K",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.634227377560711
+    },
+    {
+      "input": "S-K",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6822607022607023
+    },
+    {
+      "input": "S-K",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6479805996472663
+    },
+    {
+      "input": "S-K",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.6667933301266635
+    },
+    {
+      "input": "S-K",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.5606240672907339
+    },
+    {
+      "input": "S-K",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.587010582010582
+    },
+    {
+      "input": "S-K",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.68993265993266
+    },
+    {
+      "input": "S-K",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7689417989417989
+    },
+    {
+      "input": "S-K",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6057206990540324
+    },
+    {
+      "input": "S-K",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6574811608144941
+    },
+    {
+      "input": "S-K",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6109082892416227
+    },
+    {
+      "input": "S-K",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6386531986531986
+    },
+    {
+      "input": "S-K",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6313724547057882
+    },
+    {
+      "input": "S-K",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7633629950296618
+    },
+    {
+      "input": "S-K",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6791919191919191
+    },
+    {
+      "input": "S-K",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7274547057880392
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7649502966169632
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6955291005291004
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7579926246592913
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7623809523809524
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7459203142536476
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7502028218694885
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6248252364919031
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.5283365400032067
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.6534815801482469
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7470282186948853
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6098452781786114
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.5857271123937791
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6309171075837743
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6290476190476191
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6724650657983992
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8045502645502645
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.682855477855478
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.8023721340388006
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7334407567740902
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.735246913580247
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.726384479717813
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8088624338624338
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.735273368606702
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7476719576719575
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.5493947410614077
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.5541037357704025
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6475396825396824
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7942680776014109
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.5659116809116809
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6480158730158729
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.626410934744268
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.658694885361552
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6527721661054994
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7780687830687831
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6478308728308728
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": false,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8220282186948854
+    },
+    {
+      "input": "N",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8100088183421515
+    },
+    {
+      "input": "N",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.721084656084656
+    },
+    {
+      "input": "N",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7601180301180301
+    },
+    {
+      "input": "N",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8044885361552028
+    },
+    {
+      "input": "N",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7785361552028218
+    },
+    {
+      "input": "N",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.7939329805996473
+    },
+    {
+      "input": "N",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.7516666666666667
+    },
+    {
+      "input": "N",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.667312810646144
+    },
+    {
+      "input": "N",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8761022927689595
+    },
+    {
+      "input": "N",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.836604938271605
+    },
+    {
+      "input": "N",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.8051587301587302
+    },
+    {
+      "input": "N",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7150296616963283
+    },
+    {
+      "input": "N",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.7978571428571429
+    },
+    {
+      "input": "N",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7372927689594356
+    },
+    {
+      "input": "N",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8747651114317782
+    },
+    {
+      "input": "N",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.8450440917107584
+    },
+    {
+      "input": "N",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.8715608465608465
+    },
+    {
+      "input": "N",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8527425044091711
+    },
+    {
+      "input": "E",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7696240179573514
+    },
+    {
+      "input": "E",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.7390420073753406
+    },
+    {
+      "input": "E",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7774196174196174
+    },
+    {
+      "input": "E",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.8201090267756935
+    },
+    {
+      "input": "E",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.78494708994709
+    },
+    {
+      "input": "E",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.8054176687510022
+    },
+    {
+      "input": "E",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.6797795414462081
+    },
+    {
+      "input": "E",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6245446528779862
+    },
+    {
+      "input": "E",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.842116402116402
+    },
+    {
+      "input": "E",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7943915343915344
+    },
+    {
+      "input": "E",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7602292768959436
+    },
+    {
+      "input": "E",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7183156966490299
+    },
+    {
+      "input": "E",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.7704673721340388
+    },
+    {
+      "input": "E",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7295005611672278
+    },
+    {
+      "input": "E",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8435219101885769
+    },
+    {
+      "input": "E",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.8315464165464166
+    },
+    {
+      "input": "E",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8399647266313934
+    },
+    {
+      "input": "E",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8475164341831007
+    },
+    {
+      "input": "S-O",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.7212081128747796
+    },
+    {
+      "input": "S-O",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.6923192239858905
+    },
+    {
+      "input": "S-O",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7045238095238094
+    },
+    {
+      "input": "S-O",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.7267724867724867
+    },
+    {
+      "input": "S-O",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.6670282186948854
+    },
+    {
+      "input": "S-O",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6907760141093474
+    },
+    {
+      "input": "S-O",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.5308938592271926
+    },
+    {
+      "input": "S-O",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.4919488536155202
+    },
+    {
+      "input": "S-O",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": "scale"
+      },
+      "inner_macro_f1": 0.705995670995671
+    },
+    {
+      "input": "S-O",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7542063492063492
+    },
+    {
+      "input": "S-O",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.5899294532627866
+    },
+    {
+      "input": "S-O",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.609373897707231
+    },
+    {
+      "input": "S-O",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.5980647747314414
+    },
+    {
+      "input": "S-O",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.5656084656084656
+    },
+    {
+      "input": "S-O",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6923745390412057
+    },
+    {
+      "input": "S-O",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7755555555555557
+    },
+    {
+      "input": "S-O",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7277801827801829
+    },
+    {
+      "input": "S-O",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7885978835978836
+    },
+    {
+      "input": "S-K",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6859435626102293
+    },
+    {
+      "input": "S-K",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.708706910373577
+    },
+    {
+      "input": "S-K",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.718706910373577
+    },
+    {
+      "input": "S-K",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7315023248356582
+    },
+    {
+      "input": "S-K",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7010405643738977
+    },
+    {
+      "input": "S-K",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.7255763989097324
+    },
+    {
+      "input": "S-K",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6120065736732403
+    },
+    {
+      "input": "S-K",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6126312576312576
+    },
+    {
+      "input": "S-K",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7127481160814495
+    },
+    {
+      "input": "S-K",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7966257816257817
+    },
+    {
+      "input": "S-K",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6177160493827161
+    },
+    {
+      "input": "S-K",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.6640981240981241
+    },
+    {
+      "input": "S-K",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.674606381273048
+    },
+    {
+      "input": "S-K",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7336451819785152
+    },
+    {
+      "input": "S-K",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7281016514349847
+    },
+    {
+      "input": "S-K",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7965255731922399
+    },
+    {
+      "input": "S-K",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7323432740099406
+    },
+    {
+      "input": "S-K",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7931657848324515
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7754938271604939
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.6732010582010582
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7727104377104378
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7474691358024691
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7341269841269842
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7564373897707231
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6237510020843355
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.5963259579926247
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.684935064935065
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.770326278659612
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6212722462722462
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6979236812570145
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6601731601731602
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7037325637325637
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6919560069560069
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.7695502645502645
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6989441422774756
+    },
+    {
+      "input": "E-S-O",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.7816402116402117
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F0",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7925661375661377
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F0",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.8412874779541445
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F1",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8112081128747797
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F1",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8435537918871251
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F2",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.8151675485008818
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F2",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8367813051146384
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F3",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 1,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6479661696328363
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F3",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6263700497033831
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F4",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7544532627865962
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F4",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 2
+      },
+      "inner_macro_f1": 0.8400881834215168
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F5",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6540628507295174
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F5",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.6530158730158729
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F6",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.6881393298059965
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F6",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.6893209876543209
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F7",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.7380808080808081
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F7",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 4
+      },
+      "inner_macro_f1": 0.8478659611992946
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F8",
+      "model": "SVM",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "C": 10,
+        "gamma": 0.01
+      },
+      "inner_macro_f1": 0.759323392656726
+    },
+    {
+      "input": "E-S-K",
+      "feature": "F8",
+      "model": "RF",
+      "augmentation": true,
+      "profile": 2,
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "inner_macro_f1": 0.8475749559082892
+    }
+  ]
+}
