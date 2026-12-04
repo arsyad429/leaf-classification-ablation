@@ -2,11 +2,11 @@
 
 **Demo klasifikasi daun dan benchmark pengolahan citra digital Universitas Brawijaya.**
 
-[Unduh demo dari GitHub](https://github.com/arsyad429/leaf-classification-ablation/archive/refs/heads/main.zip) · [Jalankan demo lokal](#demo-web) · [Hasil eksperimen](#hasil-eksperimen)
+[Luaran final](#luaran-final) · [Unduh demo dari GitHub](https://github.com/arsyad429/leaf-classification-ablation/archive/refs/heads/main.zip) · [Jalankan demo lokal](#demo-web) · [Hasil eksperimen](#hasil-eksperimen)
 
 <a href="#demo-web"><img src="docs/media/demo-screenshot.webp" alt="Demo klasifikasi daun menampilkan foto daun nangka dan hasil prediksi SVM untuk enam kelas tanaman" width="1240"></a>
 
-Proyek ini membandingkan SVM, Random Forest, ResNet-50, ViT-B/16, dan Swin-T untuk enam kelas tanaman. Dataset primer berisi **60 foto UB**. Dataset sekunder berisi **150 foto iNaturalist**, masing-masing 25 foto per kelas, untuk evaluasi eksternal.
+Proyek ini membandingkan SVM, Random Forest, ResNet-50, ViT-B/16, dan Swin-T untuk enam kelas tanaman. Dataset primer berisi **60 foto yang dikumpulkan oleh tim**. Dataset sekunder berisi **150 foto iNaturalist**, masing-masing 25 foto per kelas, untuk evaluasi eksternal.
 
 | Evaluasi | Konfigurasi terbaik yang tercatat | Benar | Macro-F1 |
 |---|---|---:|---:|
@@ -18,6 +18,14 @@ Proyek ini membandingkan SVM, Random Forest, ResNet-50, ViT-B/16, dan Swin-T unt
 Macro-F1 primer adalah rata-rata lima outer fold. Macro-F1 eksternal dihitung dari 150 prediksi model yang dilatih pada seluruh 60 foto primer.
 
 [Notebook ML](ablasi%20ML%20awal/EDA_Ablasi_ML_Daun.ipynb) · [Hasil ML baseline](ablasi%20ML%20awal/hasil_ml_full/) · [Hasil ML augmentasi](ablasi%20ML%20awal/hasil_ml_full_aug/) · [Eksperimen deep learning](#deep-learning) · [Manifest sekunder](Dataset_Sekunder/metadata.csv)
+
+## Luaran final
+
+- [Laporan final (PDF)](docs/final/Laporan_Final_Klasifikasi_Daun.pdf)
+- [Presentasi final (PowerPoint)](docs/final/Presentasi_Final_Klasifikasi_Daun.pptx)
+- [Sumber laporan LaTeX (ZIP)](docs/final/Sumber_LaTeX_Klasifikasi_Daun.zip). Untuk Overleaf, unggah ZIP sebagai proyek baru dan pilih `main.tex` sebagai dokumen utama.
+- [Dataset primer dan dokumentasi akuisisi (ZIP)](https://drive.google.com/file/d/1VbJCWWis9ZA3a0LoOWzE5mJpLb7D6gRv/view)
+- [Demo inferensi dan panduan menjalankan secara lokal](#demo-web)
 
 ## Demo web
 
@@ -72,7 +80,7 @@ Audit yang tersimpan mencakup 60 citra berukuran 960 × 1280 piksel, tanpa dupli
 | Peperomium semangka | 6 |
 | **Total** | **60** |
 
-Nama kelas dipertahankan sesuai metadata eksperimen. **Dataset mentah tidak disertakan.** Gambar contoh tersedia dalam output notebook dan artefak visual.
+Nama kelas dipertahankan sesuai metadata eksperimen. Tim mengambil 33 foto di kampus Universitas Brawijaya dan 27 foto di rumah salah satu anggota pada 5 November 2026 dengan iPhone 13, dari jarak sekitar 30 cm hingga 1 m. Foto mentah dan dokumentasi tersedia di [arsip dataset primer](https://drive.google.com/file/d/1VbJCWWis9ZA3a0LoOWzE5mJpLb7D6gRv/view).
 
 Dataset sekunder mempunyai 150 observasi iNaturalist yang berbeda. Manifest mencatat label lokal, sumber, takson, status identifikasi, lisensi, atribusi, dan hash gambar. Delapan foto berlisensi CC BY-NC. Ikuti lisensi dan atribusi masing-masing foto. [Manifest sekunder](Dataset_Sekunder/metadata.csv) · [Catatan kurasi](Dataset_Sekunder/README.txt)
 
@@ -250,6 +258,7 @@ Runner memakai jurnal hasil untuk melanjutkan run dengan konfigurasi yang sama. 
 ```text
 leaf-classification-ablation/
 ├── README.md
+├── docs/final/                       # Laporan PDF, presentasi, dan sumber LaTeX
 ├── Dataset_Sekunder/                 # Manifest, sumber foto, dan lisensi
 ├── deeplearning/
 │   ├── splits/                       # Outer dan inner CV primer
