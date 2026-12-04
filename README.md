@@ -1,6 +1,10 @@
 # Klasifikasi Tanaman dari Citra Daun
 
-**EDA, ablasi pengolahan citra, serta klasifikasi dengan machine learning klasik dan deep learning.**
+**Demo klasifikasi daun dan benchmark pengolahan citra digital Universitas Brawijaya.**
+
+[Buka demo web (akses pemilik)](https://kenali-daun-ub.slatespoon512.chatgpt.site) · [Jalankan demo lokal](#demo-web) · [Hasil eksperimen](#hasil-eksperimen)
+
+<a href="#demo-web"><img src="docs/media/demo-screenshot.webp" alt="Demo klasifikasi daun menampilkan foto daun nangka dan hasil prediksi SVM untuk enam kelas tanaman" width="1240"></a>
 
 Proyek ini membandingkan SVM, Random Forest, ResNet-50, ViT-B/16, dan Swin-T untuk enam kelas tanaman. Dataset primer berisi **60 foto UB**. Dataset sekunder berisi **150 foto iNaturalist**, masing-masing 25 foto per kelas, untuk evaluasi eksternal.
 
@@ -14,6 +18,20 @@ Proyek ini membandingkan SVM, Random Forest, ResNet-50, ViT-B/16, dan Swin-T unt
 Macro-F1 primer adalah rata-rata lima outer fold. Macro-F1 eksternal dihitung dari 150 prediksi model yang dilatih pada seluruh 60 foto primer.
 
 [Notebook ML](ablasi%20ML%20awal/EDA_Ablasi_ML_Daun.ipynb) · [Hasil ML baseline](ablasi%20ML%20awal/hasil_ml_full/) · [Hasil ML augmentasi](ablasi%20ML%20awal/hasil_ml_full_aug/) · [Eksperimen deep learning](#deep-learning) · [Manifest sekunder](Dataset_Sekunder/metadata.csv)
+
+## Demo web
+
+Pilih foto contoh atau unggah foto daun JPG, PNG, atau WebP. Demo menampilkan kelas prediksi dan jumlah suara dari lima perbandingan SVM per kelas. Foto diproses di peramban.
+
+<img src="docs/media/demo.gif" width="900" alt="Rekaman demo saat mengganti foto contoh dan mengunggah foto daun untuk melihat perubahan prediksi dan suara SVM">
+
+Demo menggunakan bobot SVM `E-S-K–F1` dengan augmentasi OFF. Foto uji memakai fitur warna HSV dan Sobel. Pada pemeriksaan di Chrome, seluruh **150 prediksi** cocok dengan hasil eksperimen Python yang tersimpan. Pada foto baru, hasil dapat dipengaruhi cara peramban mendekode dan mengubah ukuran citra.
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 --directory web/dist
+```
+
+Buka `http://127.0.0.1:8000`. Aset dan bobot model sudah tersedia di repositori. Bobot dapat dibuat ulang dengan `python web/export_model.py --primary /path/ke/Dataset` menggunakan dependensi ML proyek. [Kode demo dan bobot model](web/) · [Sumber foto contoh](web/dist/credits.html)
 
 ## Tujuan eksperimen ML klasik
 

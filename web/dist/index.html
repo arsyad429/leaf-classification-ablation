@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id" data-type="software" data-radius="soft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#f4f4eb">
+  <meta name="description" content="Uji foto daun dengan model klasifikasi enam kelas tanaman dari proyek Pengolahan Citra Digital Universitas Brawijaya.">
+  <title>Klasifikasi Citra Daun · Proyek PCD</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#demo">Lewati ke klasifikasi</a>
+  <header class="site-head nav">
+    <div class="wrap topbar">
+      <a class="brand" href="./"><img src="assets/mark.svg" width="34" height="34" alt=""> Klasifikasi Daun</a>
+      <nav aria-label="Navigasi utama">
+        <a href="#metode">Metode</a>
+        <a href="https://github.com/arsyad429/leaf-classification-ablation">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title" data-enter>
+      <div class="wrap">
+        <div class="intro">
+          <div>
+            <p class="kicker">Pengolahan Citra Digital · Universitas Brawijaya</p>
+            <h1 id="title">Klasifikasi citra daun</h1>
+          </div>
+          <p class="intro-copy">Unggah foto untuk menguji klasifikasi enam kelas tanaman. Foto diproses langsung di peramban.</p>
+        </div>
+        <div class="workbench" id="demo" data-visual>
+          <div class="input-panel">
+            <div class="photo-stage" id="drop-target">
+              <img id="preview" src="assets/nangka-large.jpg" alt="Foto daun yang sedang diuji"
+                   data-source="iNaturalist · CC0" data-subject="Daun nangka">
+              <div class="photo-tools">
+                <span id="source-label">Foto contoh</span>
+                <span id="drag-message" hidden>Lepas foto untuk menguji</span>
+                <button class="upload" id="upload" type="button">Unggah foto</button>
+                <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              </div>
+            </div>
+            <div class="sample-tray" aria-label="Pilihan foto contoh">
+              <span>Coba foto lain</span>
+              <div class="samples">
+                <button type="button" aria-pressed="false" data-image="assets/peperomium.jpg" aria-label="Uji foto Peperomium semangka" title="Peperomium semangka"><img src="assets/peperomium.jpg" alt="" data-source="iNaturalist · CC0" data-subject="Peperomium semangka"></button>
+                <button type="button" aria-pressed="true" data-image="assets/nangka.jpg" data-preview="assets/nangka-large.jpg" aria-label="Uji foto Daun nangka" title="Daun nangka"><img src="assets/nangka.jpg" alt="" data-source="iNaturalist · CC0" data-subject="Daun nangka"></button>
+                <button type="button" aria-pressed="false" data-image="assets/paku.jpg" data-preview="assets/paku-large.jpg" aria-label="Uji foto Paku tanduk rusa" title="Paku tanduk rusa"><img src="assets/paku.jpg" alt="" data-source="iNaturalist · CC0" data-subject="Paku tanduk rusa"></button>
+              </div>
+              <span class="formats">JPG, PNG, WebP</span>
+            </div>
+          </div>
+          <div class="prediction">
+            <div class="result-head" aria-live="polite" aria-atomic="true">
+              <p class="kicker">Hasil prediksi</p>
+              <h2 id="result">Memuat model…</h2>
+              <p id="status" hidden></p>
+            </div>
+            <div class="votes-header"><span>Suara per kelas</span><span>Dari 5</span></div>
+            <ol id="votes" aria-label="Suara SVM per kelas"></ol>
+            <p class="prediction-note">Setiap kelas dibandingkan dengan lima kelas lain.</p>
+            <noscript><p>Aktifkan JavaScript untuk menjalankan klasifikasi.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="metode" class="method">
+      <div class="wrap">
+        <h2>Metode dan evaluasi</h2>
+        <div class="method-grid">
+          <p>Demo ini menggunakan SVM RBF dengan fitur warna HSV dan gradien Sobel. Model dilatih pada 60 foto daun Universitas Brawijaya menggunakan CLAHE dan segmentasi K-Means.</p>
+          <div class="method-evidence">
+            <h3>Macro-F1 eksternal</h3>
+            <dl class="benchmark" aria-label="Evaluasi Python pada 150 foto iNaturalist">
+              <div><dt>SVM · Warna dan Sobel</dt><dd><b>0,3356</b><span style="--score:33.56%" aria-hidden="true"></span></dd></div>
+              <div><dt>Swin-T · Otsu</dt><dd><b>0,7789</b><span style="--score:77.89%" aria-hidden="true"></span></dd></div>
+            </dl>
+            <p>Evaluasi Python pada 150 foto iNaturalist. Demo memakai model SVM yang memilih satu dari enam kelas.</p>
+            <a class="evidence-link" href="https://github.com/arsyad429/leaf-classification-ablation/tree/main/ablasi%20ML%20awal/hasil_ml_external">Baca hasil ablasi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer closing">
+    <span>Proyek PCD · Universitas Brawijaya</span>
+    <a href="credits.html">Foto contoh dari iNaturalist (CC0)</a>
+  </footer>
+</body>
+</html>
